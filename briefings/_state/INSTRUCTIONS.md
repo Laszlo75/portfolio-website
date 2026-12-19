@@ -51,6 +51,26 @@ nothing already covered is repeated).
   own words**: transformative prose, with **no verbatim abstract sentences** copied.
 - Ground every statement only in the abstract or full text retrieved this run. Do not
   introduce statistics, conclusions, or claims not present in the retrieved source.
+- **Implication sentences** (the closing UK sentence of each summary) are where errors
+  creep in, because the source rarely talks about the UK. Build that sentence only from the
+  paper's own conclusions, limitations and data. Do not add a cause, mechanism, comparison
+  or explanation the paper does not give (for example, do not say practice is driven by
+  "habit" or "stock" unless the paper says so). Do not claim something matters "more than"
+  something else unless the paper tested that. Match the strength of the claim to the
+  design: observational, single-centre or exploratory evidence "suggests" or "supports
+  caution"; it does not "show" what UK units should do. If the authors say a finding needs
+  validation before clinical use, say so rather than recommending use. If nothing useful
+  can be said for UK practice, say plainly what question the paper leaves open.
+- **Name effect measures correctly.** An odds ratio is not a risk ("halved the odds", not
+  "halved the rate"); a hazard ratio is not a percentage; a variance share is not a
+  probability. Keep the comparator and the unit attached to every number.
+- **Write for an unambiguous clinical reading.** Avoid shorthand that could be misread,
+  such as "the hospital rather than the patient decided", which can sound as if patients
+  should choose. Say what varied and what it depended on (for example, "depends more on the
+  transplant centre than on the patient's clinical characteristics").
+- **The Overview inherits these rules.** Each Overview clause compresses one summary, so it
+  must say nothing that the matching summary does not support, and it must keep the
+  effect measure and the direction of the finding.
 - If you are unsure any detail is correct, **OMIT that paper** rather than guess.
 
 ## Step 6 — Empty-window guard
@@ -128,7 +148,8 @@ A 6–10 sentence summary in your own words: the study design and population/set
 databases and date range searched and the sample size where given; the main findings
 **with specific numbers** — effect sizes, confidence intervals, percentages, I²,
 follow-up duration; and any important caveats. Close with one sentence on the implication
-for UK kidney transplant practice, woven into the prose (not a separate labelled line).
+for UK kidney transplant practice, woven into the prose (not a separate labelled line). That
+sentence must follow the rules on implication sentences in Step 5.
 
 ### 2. [Next article title, verbatim](https://doi.org/DOI)
 [Full author list. *Journal abbreviation*, YEAR. PMID: PMID.]{.kw-ref}
@@ -162,6 +183,33 @@ Notes on layout (match exactly):
   following the themes named in the Overview.
 - If a paper has no DOI, link the title to `https://pubmed.ncbi.nlm.nih.gov/PMID/` instead.
 
+## Step 7b — Check the draft before opening the PR
+
+Two checks, in this order. Neither may add new papers or new facts; they can only correct
+or remove.
+
+1. **Self-check.** Reread every sentence of the Overview and every summary against the
+   abstract or full text it came from. For each sentence ask: is this stated or directly
+   implied by the source? Is the effect measure named correctly? Could a clinician read it
+   two ways? Delete or rewrite anything that fails. Pay most attention to the closing
+   implication sentences and the Overview.
+2. **Independent fact-check.** Launch ONE fresh subagent (the Agent tool, general-purpose
+   type) as a second reviewer. Give it only: the path of the draft `.qmd`, the PMIDs (and
+   PMC IDs for any full texts you used), and these instructions: *"You are fact-checking a
+   clinical literature digest for UK clinicians. Fetch each paper's abstract (and full text
+   where a PMC ID is given) yourself from PubMed; do not trust the draft. For every
+   numbered entry and for the Overview, list each claim that is not supported by the
+   source, overstates it, names an effect measure wrongly, or could be misread. Quote the
+   draft wording, say what the source actually supports, and suggest a corrected wording.
+   Check every number, CI and sample size. Do not edit the file. Return a Markdown table
+   with columns: Item, Draft wording, Problem, Source says, Suggested fix. If an item has
+   no problems, give it one row saying 'No issues'."*
+   Do not give the reviewer your reasoning or the conversation, so its check stays
+   independent. Then fix every flagged problem you agree with, using the source. Where you
+   disagree with a flag, keep your wording and note why in the PR body.
+   If the Agent tool is not available in this session, do the check yourself a second time
+   from freshly fetched abstracts and say in the PR body that no independent reviewer ran.
+
 ## Step 8 — Update dedup state
 
 - Add the PMIDs you included this run to the `seen` array in `briefings/_state/seen.json`.
@@ -169,14 +217,18 @@ Notes on layout (match exactly):
 
 ## Step 9 — Open a pull request (never push to main)
 
-- Create a branch named `briefing/DATE`.
+- Create a branch named `briefing/DATE`. If the session's own rules require a different
+  branch name (for example a `claude/...` branch), use that branch instead and put
+  `Issue date: DATE` as the first line of the PR body.
 - Stage ONLY the `briefings/` directory (the new post and the updated `seen.json`). Do not
   touch any other files. Do not render Quarto — the site's publish workflow renders on
   merge.
 - Commit with message `Kidney Watch: DATE`.
 - Push the branch and open a pull request targeting `main`, using `gh pr create` if
   available (otherwise the GitHub API). PR title: `Kidney Watch: LONGDATE`. PR body: a
-  short bullet list of the included papers (title — PMID).
+  short bullet list of the included papers (title — PMID), then a
+  section `## Fact-check` with the reviewer's table from Step 7b and, under it, one line
+  per flag saying how it was resolved (fixed, removed, or kept and why).
 - Report the pull request URL.
 
 Never push directly to `main`. Never modify files outside the `briefings/` directory.
