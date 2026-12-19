@@ -3,8 +3,7 @@ title: "Pancreas Watch: 19 December 2026"
 date: "2026-12-19"
 categories: [pancreas, donor utilisation, infection, thrombosis, surgical technique, graft survival, islet transplantation]
 description: "Falling pancreas transplant rates worldwide, cPRA and SPK outcomes, early infection and thrombosis after SPK, robotic SPK, and long-term islet graft function."
-# SAMPLE ISSUE for review only: not rendered (draft) and never emailed.
-draft: true
+# Launch issue: on the site and in the feed, but not emailed.
 email: false
 ---
 
@@ -60,7 +59,7 @@ This prospective cohort study followed 27 patients with diabetes through 34 allo
 
 ---
 
-*Generated 2026-12-19 from PubMed search results for pancreas and islet transplantation added to PubMed 19 November to 18 December 2026. Articles already recorded in prior issues were excluded. PubMed is the source of all metadata and abstracts; the full texts of items 2 and 3 were read via PubMed Central.*
+*Generated 2026-12-19 from PubMed search results for pancreas and islet transplantation added to PubMed 19 November to 18 December 2026. Articles already covered in Pancreas Watch or Kidney Watch were excluded. PubMed is the source of all metadata and abstracts; the full texts of items 2 and 3 were read via PubMed Central.*
 
 *How this digest is made: [From a literature-search skill to a self-running evidence digest](/posts/automated-literature-watch/).*
 

@@ -35,7 +35,7 @@ It is a deliberately small, curated first pass — not a complete index, and not
 
 Curious how it runs unattended? I wrote up the whole pipeline — the weekly schedule, the citation-verification step, and what keeps AI-generated clinical content safe to publish — in [From a literature-search skill to a self-running evidence digest](/posts/automated-literature-watch/).
 
-**Found this useful?** Get each new issue by email (see below), or follow via the [RSS feed](/briefings.xml). Leave a comment below — here for general feedback, or under any individual issue. Interested in clinical AI too? My fortnightly [AI in Medicine Watch](/ai-watch.qmd) applies the same approach to AI research in medicine. And if you'd like a digest tuned to your own sub-specialty or search query, [register your interest](mailto:laszlo.szabo@wales.nhs.uk?subject=Personalised%20transplant%20briefing).
+**Found this useful?** Get each new issue by email (see below), or follow via the [RSS feed](/briefings.xml). Leave a comment below — here for general feedback, or under any individual issue. Interested in clinical AI too? My fortnightly [AI in Medicine Watch](/ai-watch.qmd) applies the same approach to AI research in medicine. Pancreas and islet transplantation papers go to my monthly [Pancreas Watch](/pancreas-watch.qmd). And if you'd like a digest tuned to your own sub-specialty or search query, [register your interest](mailto:laszlo.szabo@wales.nhs.uk?subject=Personalised%20transplant%20briefing).
 
 ```{=html}
 <!-- Kidney Watch email signup — Buttondown embed form (username: mk9zhw7w28).

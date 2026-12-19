@@ -11,16 +11,17 @@ Each newsletter has its own Buttondown account (free plan; tags are a paid
 add-on), so each API key can only ever reach its own subscribers:
   - Kidney Watch: account mk9zhw7w28, key in BUTTONDOWN_API_KEY
   - AI in Medicine Watch: account ai-in-medicine, key in BUTTONDOWN_API_KEY_AI
+  - Pancreas Watch: own account (to be created), key in BUTTONDOWN_API_KEY_PANCREAS
 
 Scheduling (status="scheduled" + publish_date) is on Buttondown's free plan and
 does not require the "live dangerously" send header. Stdlib only — no deps.
 
-Usage: python3 send_briefing.py <YYYY-MM-DD> [--series kidney|ai] [--draft]
+Usage: python3 send_briefing.py <YYYY-MM-DD> [--series kidney|ai|pancreas] [--draft]
        --series defaults to kidney.
        --draft posts the email as a Buttondown draft instead of scheduling it,
        so it never reaches subscribers — open it in the dashboard and use
        "Send test email" to check rendering in real inboxes.
-Env:   BUTTONDOWN_API_KEY / BUTTONDOWN_API_KEY_AI, per series (absent = no-op)
+Env:   BUTTONDOWN_API_KEY / BUTTONDOWN_API_KEY_AI / BUTTONDOWN_API_KEY_PANCREAS, per series (absent = no-op)
 """
 
 import datetime
@@ -54,6 +55,14 @@ SERIES = {
         "name": "AI in Medicine Watch",
         "masthead": "AI in Medicine Watch",
         "strapline": "A fortnightly watch on clinical AI research",
+    },
+    "pancreas": {
+        "feed": "_site/pancreas-watch.xml",
+        "key_env": "BUTTONDOWN_API_KEY_PANCREAS",
+        "path": "pancreas-watch",
+        "name": "Pancreas Watch",
+        "masthead": "Pancreas Watch",
+        "strapline": "A monthly watch on pancreas and islet transplantation research",
     },
 }
 
@@ -162,7 +171,7 @@ def main() -> int:
         del args[i : i + 2]
     if len(args) < 1 or series not in SERIES:
         print(
-            "Usage: send_briefing.py <YYYY-MM-DD> [--series kidney|ai] [--draft]",
+            "Usage: send_briefing.py <YYYY-MM-DD> [--series kidney|ai|pancreas] [--draft]",
             file=sys.stderr,
         )
         return 2
