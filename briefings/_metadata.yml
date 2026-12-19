@@ -2,6 +2,16 @@
 freeze: false
 title-block-banner: true
 
+# "Check out the other newsletter" box, added above "More issues" on every
+# issue page (and so in the feed and the email) by the newsletter-crosspromo
+# filter in _extensions/. Edit the wording here, never in the issue files.
+filters:
+  - newsletter-crosspromo
+cross-promo:
+  name: "AI in Medicine Watch"
+  url: "/ai-watch.html"
+  blurb: "my fortnightly digest of clinical AI research, from LLMs to prediction models, with every citation checked against PubMed."
+
 # "Previous issues" list auto-appended to every briefing for internal linking / discovery
 listing:
   id: previous-issues
