@@ -1,0 +1,113 @@
+name: PR checks
+
+# Runs on every pull request into main, before anything is merged.
+# Nothing here deploys the site or emails anyone, and no secrets are used.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render site
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Site hygiene checks
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -uo pipefail
+          fail=0
+          if git diff --name-only "$BASE_SHA...$HEAD_SHA" | grep -q '^_site/'; then
+            echo "::error::This PR changes _site/, which is generated output. Remove those changes."
+            fail=1
+          fi
+          if grep -nE '^date:[[:space:]]*"?(today|last-modified|now)"?[[:space:]]*$' posts/*/index.qmd; then
+            echo "::error::A blog post uses a moving date. Set 'date' to an explicit YYYY-MM-DD."
+            fail=1
+          fi
+          exit $fail
+
+      - name: Make apt downloads resilient
+        run: |
+          echo 'Acquire::Retries "5";' | sudo tee /etc/apt/apt.conf.d/99-retries
+          echo 'Acquire::http::Timeout "30";' | sudo tee -a /etc/apt/apt.conf.d/99-retries
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install R packages
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::knitr
+            any::rmarkdown
+            any::glue
+            any::bibtex
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render site
+        run: quarto render
+
+  newsletter-guard:
+    name: Newsletter email guard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # to post the "this will email" comment
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check what merging would email
+        id: guard
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          status=0
+          python3 .github/scripts/check_newsletter_pr.py "$BASE_SHA" "$HEAD_SHA" || status=$?
+          cat newsletter-guard.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      # One comment per PR, edited in place on later pushes. Skipped when the
+      # PR touches no newsletter files and has no earlier comment.
+      # A PR from a fork gets a read-only token, so this step may not post there.
+      - name: Post or update PR comment
+        if: always() && hashFiles('newsletter-guard.md') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          existing=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+            --jq '[.[] | select(.body | contains("<!-- newsletter-email-guard -->")) | .id][0] // empty')
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@newsletter-guard.md >/dev/null
+            echo "Updated comment $existing"
+          elif grep -q 'No newsletter files changed' newsletter-guard.md; then
+            echo "No newsletter files changed; no comment needed."
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@newsletter-guard.md >/dev/null
+            echo "Posted comment"
+          fi

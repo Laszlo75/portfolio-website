@@ -214,6 +214,15 @@ On merge, `.github/workflows/publish.yml` emails each new issue via `.github/scr
 
 Each issue page (and so its feed item and email) carries a short box pointing readers to the other newsletter, inserted above "More issues" by the local `_extensions/newsletter-crosspromo` filter. It is switched on, and its wording set, by `filters:` and `cross-promo:` in `briefings/_metadata.yml` and `ai-watch/_metadata.yml`; issue files never carry it.
 
+## Pull request checks
+
+`.github/workflows/pr-checks.yml` runs on every PR into `main` (no secrets, no deploy, no email):
+
+- **Render site**: hygiene checks (no `_site/` changes, no moving `date:` in posts), then a full `quarto render`.
+- **Newsletter email guard**: `.github/scripts/check_newsletter_pr.py` applies publish.yml's own rule to say whether merging will email subscribers, posts that as a single PR comment (edited on later pushes), and fails on malformed issue front matter or a broken `_state/seen.json`.
+
+`main` is protected by a ruleset that requires a PR and both checks to pass.
+
 ## Conventions
 
 - R code chunks in .qmd files use `output: asis` to emit raw markdown/HTML
