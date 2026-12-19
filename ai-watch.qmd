@@ -33,7 +33,7 @@ Every two weeks, [Claude](https://claude.ai) searches PubMed across those dedica
 
 It is a deliberately small, curated first pass, not a complete index, and no substitute for reading the primary sources. Always verify against the original publication before relying on anything here.
 
-The pipeline is the same one that runs [Kidney Watch](/briefings.qmd), my weekly kidney transplantation digest. I described how it works in [From a literature-search skill to a self-running evidence digest](/posts/automated-literature-watch/).
+The pipeline is the same one that runs [Kidney Watch](/briefings.qmd), my weekly kidney transplantation digest, which you can also get by email. I described how it works in [From a literature-search skill to a self-running evidence digest](/posts/automated-literature-watch/).
 
 **Found this useful?** Get each new issue by email (see below), or follow via the [RSS feed](/ai-watch.xml). Leave a comment below, here for general feedback or under any individual issue.
 

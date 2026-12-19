@@ -1,0 +1,7 @@
+title: Newsletter cross-promotion
+author: Laszlo Szabo
+version: 1.0.0
+quarto-required: ">=1.4.0"
+contributes:
+  filters:
+    - newsletter-crosspromo.lua
