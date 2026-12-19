@@ -35,4 +35,24 @@ It is a deliberately small, curated first pass, not a complete index, and no sub
 
 The pipeline is the same one that runs [Kidney Watch](/briefings.qmd), my weekly kidney transplantation digest. I described how it works in [From a literature-search skill to a self-running evidence digest](/posts/automated-literature-watch/).
 
-**Found this useful?** Follow via the [RSS feed](/pancreas-watch.xml); email subscription is coming soon. Leave a comment below, here for general feedback or under any individual issue.
+**Found this useful?** Get each new issue by email (see below), or follow via the [RSS feed](/pancreas-watch.xml). Leave a comment below, here for general feedback or under any individual issue.
+
+```{=html}
+<!-- Pancreas Watch email signup — its own Buttondown account
+     (username: pancreas-watch), separate from Kidney Watch and AI in Medicine
+     Watch, so each list only ever gets its own newsletter. Sends use the
+     BUTTONDOWN_API_KEY_PANCREAS secret (see .github/scripts/send_briefing.py). -->
+<div class="kw-subscribe">
+  <h3 class="kw-subscribe-title">Get Pancreas Watch by email</h3>
+  <p class="kw-subscribe-blurb">Each new issue in your inbox the day it's published — one email a month, unsubscribe any time.</p>
+  <form class="kw-subscribe-form embeddable-buttondown-form"
+        action="https://buttondown.com/api/emails/embed-subscribe/pancreas-watch"
+        method="post"
+        target="popupwindow"
+        onsubmit="window.open('https://buttondown.com/pancreas-watch', 'popupwindow')">
+    <input class="kw-subscribe-input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" required />
+    <button class="kw-subscribe-btn" type="submit">Subscribe</button>
+  </form>
+  <p class="kw-subscribe-fine">You'll get a confirmation email (double opt-in). Your address is used only to send Pancreas Watch.</p>
+</div>
+```

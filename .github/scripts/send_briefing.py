@@ -11,7 +11,7 @@ Each newsletter has its own Buttondown account (free plan; tags are a paid
 add-on), so each API key can only ever reach its own subscribers:
   - Kidney Watch: account mk9zhw7w28, key in BUTTONDOWN_API_KEY
   - AI in Medicine Watch: account ai-in-medicine, key in BUTTONDOWN_API_KEY_AI
-  - Pancreas Watch: own account (to be created), key in BUTTONDOWN_API_KEY_PANCREAS
+  - Pancreas Watch: account pancreas-watch, key in BUTTONDOWN_API_KEY_PANCREAS
 
 Scheduling (status="scheduled" + publish_date) is on Buttondown's free plan and
 does not require the "live dangerously" send header. Stdlib only — no deps.

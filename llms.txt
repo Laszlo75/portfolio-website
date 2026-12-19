@@ -20,7 +20,7 @@ He holds verified certificates in computer science (Harvard CS50) and AI (Anthro
 - Blog: https://lszabo.me/posts.html — Posts on transplant surgery, clinical data science, R programming, and surgical decision-making tools
 - Kidney Watch: https://lszabo.me/briefings.html — Weekly, AI-assisted digest of notable kidney transplantation literature; every citation checked against PubMed before publication. Free email subscription and RSS available.
 - AI in Medicine Watch: https://lszabo.me/ai-watch.html — Fortnightly, AI-assisted digest of notable clinical AI research from NEJM AI, The Lancet Digital Health, npj Digital Medicine and major general journals; every citation checked against PubMed. Free email subscription and RSS available.
-- Pancreas Watch: https://lszabo.me/pancreas-watch.html — Monthly, AI-assisted digest of notable pancreas and islet transplantation literature; every citation checked against PubMed. RSS available.
+- Pancreas Watch: https://lszabo.me/pancreas-watch.html — Monthly, AI-assisted digest of notable pancreas and islet transplantation literature; every citation checked against PubMed. Free email subscription and RSS available.
 
 ## Research Interests
 
