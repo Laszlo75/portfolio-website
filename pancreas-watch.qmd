@@ -1,0 +1,38 @@
+---
+title: "Pancreas Watch"
+subtitle: "A monthly watch on pancreas and islet transplantation research"
+description: "A monthly, AI-assisted digest of notable pancreas and islet transplantation literature for UK clinicians. Every citation checked against PubMed."
+listing:
+  contents: pancreas-watch
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: false
+  feed:
+    type: full
+page-layout: full
+title-block-banner: true
+comments:
+  giscus:
+    repo: Laszlo75/portfolio-comments
+    repo-id: "R_kgDOTBgU3A"
+    category: "Announcements"
+    category-id: "DIC_kwDOTBgU3M4C_pFp"
+    mapping: pathname
+    reactions-enabled: true
+    input-position: bottom
+    theme: noborder_light
+    language: en
+    loading: lazy
+---
+
+Pancreas and islet transplantation produce a fraction of the literature that kidney transplantation does: about five pancreas papers and three clinical islet papers reach PubMed in a typical week. That is too few for a weekly digest, and easy to lose among everything else.
+
+Once a month, [Claude](https://claude.ai) searches PubMed for new work on simultaneous pancreas-kidney, pancreas-after-kidney and pancreas-alone transplantation, and on clinical islet and beta-cell replacement. It shortlists up to eight papers and summarises each one in plain language, with the numbers and the caveats. Every citation is checked against PubMed, and an independent second check reviews each summary against its source before I review the issue and publish it.
+
+It is a deliberately small, curated first pass, not a complete index, and no substitute for reading the primary sources. Always verify against the original publication before relying on anything here.
+
+The pipeline is the same one that runs [Kidney Watch](/briefings.qmd), my weekly kidney transplantation digest. I described how it works in [From a literature-search skill to a self-running evidence digest](/posts/automated-literature-watch/).
+
+**Found this useful?** Follow via the [RSS feed](/pancreas-watch.xml); email subscription is coming soon. Leave a comment below, here for general feedback or under any individual issue.

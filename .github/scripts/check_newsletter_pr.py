@@ -3,7 +3,7 @@
 
 Works out what merging a PR into main will do to subscribers, using the same
 rule as the "Email new issues to subscribers" step in publish.yml: a newly
-added briefings/<date>/index.qmd or ai-watch/<date>/index.qmd is emailed
+added briefings/, ai-watch/ or pancreas-watch/<date>/index.qmd is emailed
 unless the file contains a line starting `email: false`.
 
 It also checks that each new issue and each _state/seen.json is well formed.
@@ -22,9 +22,10 @@ from pathlib import Path
 SERIES = {
     "briefings": {"name": "Kidney Watch", "title_prefix": "Kidney Watch: "},
     "ai-watch": {"name": "AI in Medicine Watch", "title_prefix": "AI in Medicine Watch: "},
+    "pancreas-watch": {"name": "Pancreas Watch", "title_prefix": "Pancreas Watch: "},
 }
 # Same pattern publish.yml uses to find issues to email.
-ISSUE_RE = re.compile(r"^(briefings|ai-watch)/(\d{4}-\d{2}-\d{2})/index\.qmd$")
+ISSUE_RE = re.compile(r"^(briefings|ai-watch|pancreas-watch)/(\d{4}-\d{2}-\d{2})/index\.qmd$")
 # Same test publish.yml uses (grep -qE '^email:[[:space:]]*false').
 EMAIL_FALSE_RE = re.compile(r"^email:\s*false", re.M)
 MARKER = "<!-- newsletter-email-guard -->"

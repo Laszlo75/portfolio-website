@@ -37,6 +37,8 @@ website:
             href: briefings.qmd
           - text: AI in Medicine Watch
             href: ai-watch.qmd
+          - text: Pancreas Watch
+            href: pancreas-watch.qmd
 
     right:
       - text: "{{< fa brands github >}}"
