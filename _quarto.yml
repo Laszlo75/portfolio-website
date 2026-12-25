@@ -5,6 +5,7 @@ project:
     - "!cv.qmd"
   resources:
     - robots.txt
+    - images/christmas-2026.gif   # used by the Christmas 2026 subscriber email (.github/messages/)
   post-render:
     - cp llms.txt _site/llms.txt
     - cp cv.pdf _site/images/cv.pdf   # the CV download button links images/cv.pdf; cv.pdf (from quarto render cv.qmd) is the only copy

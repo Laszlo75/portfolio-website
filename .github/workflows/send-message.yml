@@ -1,0 +1,51 @@
+name: Send one-off message
+
+# Manual only: emails a one-off note (e.g. a seasonal greeting) from
+# .github/messages/<message>/<series>.html. Never runs on push or PR.
+# Default mode is "draft", which creates Buttondown drafts and reaches no one.
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Folder name under .github/messages/ (e.g. christmas-2026)"
+        required: true
+        type: string
+      series:
+        description: "Which newsletter's subscribers"
+        required: true
+        default: all
+        type: choice
+        options: [all, kidney, ai, pancreas]
+      mode:
+        description: "draft = Buttondown draft only; send = email subscribers"
+        required: true
+        default: draft
+        type: choice
+        options: [draft, send]
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Email message
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BUTTONDOWN_API_KEY_AI: ${{ secrets.BUTTONDOWN_API_KEY_AI }}
+          BUTTONDOWN_API_KEY_PANCREAS: ${{ secrets.BUTTONDOWN_API_KEY_PANCREAS }}
+          MESSAGE: ${{ inputs.message }}
+          SERIES: ${{ inputs.series }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check defusedxml
+          flag=""; [ "$MODE" = "send" ] && flag="--send"
+          if [ "$SERIES" = "all" ]; then list="kidney ai pancreas"; else list="$SERIES"; fi
+          for s in $list; do
+            python3 .github/scripts/send_message.py "$MESSAGE" --series "$s" $flag
+          done
