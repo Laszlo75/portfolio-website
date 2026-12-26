@@ -215,8 +215,9 @@ or remove.
    source, overstates it, names an effect measure wrongly, or could be misread. Quote the
    draft wording, say what the source actually supports, and suggest a corrected wording.
    Check every number, CI and sample size. Do not edit the file. Return a Markdown table
-   with columns: Item, Draft wording, Problem, Source says, Suggested fix. If an item has
-   no problems, give it one row saying 'No issues'."*
+   with columns: Item, Type, Draft wording, Problem, Source says, Suggested fix. Type is
+   one of: number, overstated, causal, effect measure, ambiguous, omission, not in
+   source. If an item has no problems, give it one row saying 'No issues'."*
    Do not give the reviewer your reasoning or the conversation, so its check stays
    independent. Then fix every flagged problem you agree with, using the source. Where you
    disagree with a flag, keep your wording and note why in the PR body.
@@ -243,6 +244,10 @@ or remove.
   short bullet list of the included papers (title — PMID), then a
   section `## Fact-check` with the reviewer's table from Step 7b and, under it, one line
   per flag saying how it was resolved (fixed, removed, or kept and why).
+  End the body with a section `## Run details` (the monthly quality review reads it):
+  the model you ran on (its exact model ID); how many PubMed records the searches
+  returned, how many were left after dedup, and how many you selected; how many full texts
+  you used; and whether the independent reviewer ran.
 - Report the pull request URL.
 
 Never push directly to `main`. Never modify files outside the `pancreas-watch/` directory.
