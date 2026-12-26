@@ -21,9 +21,15 @@ nothing already covered is repeated).
 
 ## Step 2 — Find recent papers
 
-- Search PubMed for kidney transplantation articles published in the last 14 days.
+- Search PubMed for kidney transplantation articles by **entry date** (`datetype: edat`,
+  when the paper was added to PubMed) for the last 14 days, and page through every result.
+  **Always pass both `date_from` and `date_to`**: a `date_from` on its own is silently
+  ignored. Entry date catches online-first papers when they appear; publication date picked
+  some papers up months late, at their print issue (for example a trial online on 9 July
+  appeared in the 5 September issue).
 - For each candidate, retrieve full metadata **and** the abstract (PMID, title, full
-  author list, journal, year, DOI, abstract).
+  author list, journal, year, DOI, abstract), in batches of **at most 20 PMIDs** per
+  metadata call (larger batches silently drop the last few records).
 - Discard any article whose PMID is in the exclusion set.
 
 ## Step 3 — Select the most significant
@@ -32,6 +38,8 @@ nothing already covered is repeated).
   clinically significant for UK kidney transplant practice: prioritise randomised trials,
   large registry or cohort studies, major-journal papers, guideline updates, and
   practice-changing reviews.
+- Eight is a ceiling, not a target. In a quiet window, publish fewer: do not add a small
+  single-centre series, a case report or a narrative review just to reach eight.
 - Only consider articles actually returned by THIS run's PubMed search. Never add papers
   from memory or prior knowledge.
 
@@ -51,6 +59,9 @@ nothing already covered is repeated).
   own words**: transformative prose, with **no verbatim abstract sentences** copied.
 - Ground every statement only in the abstract or full text retrieved this run. Do not
   introduce statistics, conclusions, or claims not present in the retrieved source.
+  That includes study details ("single-centre", event counts, limitations the authors did
+  not list), descriptions of how UK units currently work, and references to other papers or
+  earlier issues: leave them out unless this paper's source says them.
 - **Implication sentences** (the closing UK sentence of each summary) are where errors
   creep in, because the source rarely talks about the UK. Build that sentence only from the
   paper's own conclusions, limitations and data. Do not add a cause, mechanism, comparison

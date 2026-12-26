@@ -25,3 +25,26 @@ Recurring problems: claims stronger than the study design (causal verbs for obse
 results, "added nothing" for "added little"), and the Overview dropping the caveat that the
 summary kept. Both are already covered by Step 5 rules; the fact-check is catching them,
 but the draft keeps making them.
+
+## Archive look-back: June to December 2026 (recorded by hand)
+
+Full write-up: the "Newsletter look-back" doc, 26 December 2026. 34 issues on main
+(Kidney Watch 28, AI in Medicine Watch 5, Pancreas Watch 1); 271 papers, none repeated.
+
+Spot-check of 13 random entries against PubMed abstracts:
+
+| Measure | Result |
+|---|---|
+| Entries with a numeric error | 0 of 13 |
+| Implication sentence overreaching the paper | 7 of 13 (2 more mildly prescriptive) |
+| Detail added from outside the source | 5 of 13 |
+
+Other findings: Kidney Watch words per summary rose from about 200 (June) to 384
+(3 October) and fell back to about 200 (November), with its instructions unchanged; every
+Kidney Watch issue had exactly 8 papers; 7 of 224 Kidney Watch papers were far outside the
+14-day window because the search ran by publication date; about 30% of Kidney Watch papers
+and 95% of AI Watch papers came from top-tier journals.
+
+Changes made on 26 December (PR #65), in effect for all models from the next issue:
+Kidney Watch searches by entry date and may publish fewer than 8 papers; all three
+newsletters forbid study details, UK-practice claims and cross-references not in the source.

@@ -104,6 +104,9 @@ from memory or prior knowledge.
   own words**: transformative prose, with **no verbatim abstract sentences** copied.
 - Ground every statement only in the abstract or full text retrieved this run. Do not
   introduce statistics, conclusions, or claims not present in the retrieved source.
+  That includes study details ("single-centre", event counts, limitations the authors did
+  not list), descriptions of how UK units currently work, and references to other papers or
+  earlier issues: leave them out unless this paper's source says them.
 - Report performance metrics exactly as the source gives them (AUROC, sensitivity,
   specificity, PPV, calibration, accuracy) and say **what** they were measured against —
   the reference standard, the comparator (clinicians, existing score, usual care), and

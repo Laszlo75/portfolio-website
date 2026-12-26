@@ -64,6 +64,9 @@ dedup in Step 1 guarantees nothing already covered is repeated).
   own words**: transformative prose, with **no verbatim abstract sentences** copied.
 - Ground every statement only in the abstract or full text retrieved this run. Do not
   introduce statistics, conclusions, or claims not present in the retrieved source.
+  That includes study details ("single-centre", event counts, limitations the authors did
+  not list), descriptions of how UK units currently work, and references to other papers or
+  earlier issues: leave them out unless this paper's source says them.
 - **Implication sentences** (the closing UK sentence of each summary) are where errors
   creep in, because the source rarely talks about the UK. Build that sentence only from the
   paper's own conclusions, limitations and data. Do not add a cause, mechanism, comparison
