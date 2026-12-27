@@ -48,3 +48,24 @@ and 95% of AI Watch papers came from top-tier journals.
 Changes made on 26 December (PR #65), in effect for all models from the next issue:
 Kidney Watch searches by entry date and may publish fewer than 8 papers; all three
 newsletters forbid study details, UK-practice claims and cross-references not in the source.
+
+## Selection rubric pilot (27 Dec 2026, Kidney Watch)
+
+Scored by Claude from abstracts, not blind, so treat as provisional until calibrated.
+
+| Window (issue) | Model | Mean pick score | Weak picks | Picks with design 4 | Missed stronger papers |
+|---|---|---|---|---|---|
+| 12–26 Sep (26 Sep) | Opus 5 | 6.3 | 2 of 8 | 1 | 7 |
+| 28 Nov–12 Dec (12 Dec) | Opus 5.5 | 7.0 | 0 of 8 | 1 | 1 |
+
+- September weak picks: a 50-patient single-centre BK immunity study (2) and a 38-kidney
+  secondary analysis of perfusion biomarkers (3). Left out but stronger: meta-analysis of
+  6 paricalcitol RCTs (7), donor-age meta-analysis of 19,210 recipients (8), prospective
+  multicentre PreKit-QoL study (7), and four reviews or cohorts scoring 4 to 6.
+- December miss: multicentre drainage study of 2,940 recipients (7) left out while a
+  propensity-matched CMV cohort (5) was chosen.
+- Each window had one RCT; the strong-design PubMed filter returned 19 and 9 papers, of
+  which 8 and 1 were off scope (liver, cancer, pancreas).
+- Context: journal tier and rubric score disagree. December's picks were mostly from
+  Clin Transplant, Transplant Proc and Kidney360 yet scored solid, because they were large
+  registry studies.

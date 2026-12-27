@@ -59,15 +59,14 @@ source. Return a table: Issue, Item, Type, Wording, Problem, Source says."*
 Anything it finds that the in-run fact-check missed is a spot-check miss. Do not fix the
 published issue; record it.
 
-## 4. Recall check
+## 4. Selection score and recall check
 
-For one issue per newsletter (the latest merged one), run one wider PubMed search over the
-same window as that issue: the newsletter's scope terms, limited to randomised controlled
-trials, meta-analyses, systematic reviews and guidelines (`[pt]` filters), with both
-`date_from` and `date_to`. List results that are neither in the issue nor in any
-`seen.json`. For each, judge from the abstract whether it should have made the issue's cut
-under that newsletter's Step 3. A paper that clearly beats one that was included is a
-recall miss. Say why in one line.
+For one issue per newsletter (the latest merged one), follow
+`_newsletter-review/SELECTION-RUBRIC.md`: build the pool of strong-design papers in the
+issue's window, have a fresh subagent score picks and pool together blind, then report
+mean pick score, weak picks, missed stronger papers, whether the window was thin, and the
+design mix. Each missed stronger paper is a recall miss; say why in one line. Until the
+rubric is calibrated, these numbers are reported, not acted on.
 
 ## 5. Record the scorecard
 
