@@ -1,42 +1,81 @@
-# Paper selection rubric (pilot)
+# Paper selection rubric (pilot, version 2)
 
-Scores how strong each chosen paper is, from facts that can be checked in its abstract.
-It does not score the writing, the summary length or the journal's name. Fix the scores
-before reading what the issue said about the paper.
+Two steps, modelled on McMaster PLUS (a fixed methods filter, then clinicians rating
+relevance and newsworthiness 1 to 7): <https://hiru.mcmaster.ca/MORE/physicians/overview.html>.
+It does not score the writing, the summary length or the journal's name. Score from the
+title and abstract, before reading what any issue said about the paper.
 
-## Per-paper score (0 to 9)
+## Step 1: red-flag filter (pass, early evidence, or fail)
 
-| Item | Points |
-|------|--------|
-| **Design** | 4: randomised trial, meta-analysis of randomised trials, or a formal guideline. 3: prospective multicentre cohort, national or multinational registry, systematic review or meta-analysis of observational studies, target trial emulation. 2: retrospective multicentre cohort or multi-site database (such as TriNetX). 1: single-centre retrospective study, secondary analysis of a trial arm. 0: case report, small case series, narrative review, editorial, animal or laboratory-only study. |
-| **Size** | 2: 1,000 or more patients (randomised trial: 200 or more). 1: 100 to 999 (trial: 50 to 199). 0: fewer than 100 (trial: under 50), or not stated. A review counts the patients it pooled. |
-| **Comparison** | 1: a control group, or an analysis adjusted for confounders. 0: a single group described. |
-| **Endpoint** | 1: an outcome patients feel or that decides care: death, graft loss, rejection, delayed graft function, infection, admission, quality of life, kidneys transplanted. 0: a laboratory value, imaging or biomarker only. |
-| **Relevance** | 1: answers a question UK kidney transplant teams face. 0: off scope, or depends on a system that does not apply in the UK (for example a US payment or allocation rule). |
+First name the study type: randomised trial; meta-analysis or systematic review;
+registry or large database study; multicentre cohort; single-centre cohort; pilot,
+feasibility or first-in-human study; prediction or diagnostic model; quality-of-life,
+qualitative or survey study; guideline; other.
 
-**Solid**: 5 or more. **Weak**: 3 or less.
+A paper **fails** if any of these applies:
+
+- Case report, small case series without a comparison, editorial, narrative review, or
+  animal or laboratory work only.
+- A review whose included studies are all retrospective and that pools nothing. A review
+  is judged by the studies it includes, not by its own design.
+- A prediction or diagnostic model never tested in a second patient group (no external
+  validation), or with fewer events than its abstract needs for the predictors used.
+- No comparison group or adjusted analysis, for a question that needs one (treatment
+  effect, risk factor, practice change). Descriptive registry or incidence studies are
+  exempt.
+- A sample too small for its type: an RCT under 50, a registry or database study under
+  1,000, a multicentre cohort under 100. Rare groups (children, retransplants, belatacept,
+  a rare disease) and quality-of-life or qualitative studies are judged against what that
+  field can recruit; say why in one line.
+- Outside the newsletter's scope.
+
+A paper goes on the **early evidence** route instead of failing when it is a pilot,
+feasibility, first-in-human or first-description study of a new treatment, technique or
+test. Its only red flags must be size or the lack of a comparison group. Early-evidence
+papers are labelled as such and are rated in step 2 like any other paper.
+
+## Step 2: two ratings, 1 to 7
+
+- **Relevance** to UK kidney (or pancreas, for Pancreas Watch) transplant practice:
+  7 = changes what a UK unit does now; 4 = informs a live question in UK practice;
+  1 = applies only to another health system or a very narrow group.
+- **Newsworthiness**: first write one line on what earlier evidence already showed on this
+  question, from a quick PubMed search for earlier RCTs, meta-analyses or guidelines.
+  7 = a new question or a result that overturns what was known; 4 = adds meaningfully to
+  an unsettled question; 1 = repeats a settled finding.
+
+A paper **qualifies** at 4 or more on both. Rank qualifying papers by the sum of the two.
 
 ## Issue-level measures
 
-Score every chosen paper, and every paper in the same window that the newsletter's
-scope covers and that PubMed tags as a randomised trial, meta-analysis, systematic
-review, guideline or multicentre study (`[pt]` filters, `datetype: edat`, both dates).
-Drop pool papers that are off scope, and any PMID already in this newsletter's
-`seen.json` or in an open issue PR (it ran, or will run, in another issue), before
-scoring them.
+Build the pool: every paper in the issue's window (`datetype: edat`, both dates) that the
+scope covers and PubMed tags as a randomised trial, meta-analysis, systematic review,
+guideline or multicentre study. Leave out any PMID already in this newsletter's
+`seen.json` or in an open issue PR. Score picks and pool together.
 
-- **Mean pick score** and **weak picks** (number of chosen papers scoring 3 or less).
-- **Missed stronger papers**: pool papers left out that score above the issue's weakest
-  pick. Give each in one line with its score.
-- **Thin window**: if fewer than eight papers in pick and pool combined score 5 or more,
-  a shorter issue was the right call. Say so, rather than counting the issue as weak.
-- **Design mix**: how many picks scored 4 on design.
+- **Picks that fail** step 1, and **picks that don't qualify** in step 2.
+- **Missed papers**: pool papers that qualify and rank above the issue's lowest pick.
+  Give each in one line.
+- **Early evidence**: how many picks took that route (report only).
+- **Thin window**: if fewer than eight papers in picks and pool qualify, a shorter issue
+  was the right call.
 
 ## Rules
 
-- Score blind: use a fresh subagent that sees only titles and abstracts, mixed in one
-  shuffled list, without knowing which papers were chosen.
-- Report the numbers as they come out, including bad ones. Do not explain a low score
-  away in the same paragraph; put any context on a separate line marked "Context".
-- Until Laszlo has checked the rubric against his own blind scores (see the scorecard),
-  report these measures only. Do not propose instruction changes from them.
+- Score blind: a fresh subagent sees only titles and abstracts, picks and pool mixed in
+  one shuffled list, and does not know which were chosen.
+- Judge features that can be checked (design, size, validation, events), never a paper's
+  country or a journal's name.
+- Report numbers as they come out, including bad ones. Put any context on a separate line
+  marked "Context".
+- Report only. Until Laszlo's second blind calibration (a fresh sample) agrees with the
+  scorer, and until the Opus 5.6 trial on Kidney Watch has ended, do not propose
+  instruction changes from these measures, and do not add an early-evidence slot to any
+  newsletter.
+
+## Calibration history
+
+- 27 Dec 2026, version 1 (0–9 score, 16 papers): agreement with Laszlo on totals was a
+  weighted kappa of 0.89, and 0.69 on solid, middle or weak, once a misread size scale
+  was corrected. His include decisions tracked novelty, which version 1 did not score:
+  hence version 2.
