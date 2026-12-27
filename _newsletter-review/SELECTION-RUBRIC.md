@@ -83,3 +83,12 @@ guideline or multicentre study. Leave out any PMID already in this newsletter's
 - Check of version 2 against those 16 papers: all five that Laszlo would include pass
   step 1. The 50-patient two-centre apixaban study would have failed a cohort size rule,
   so cohorts are not failed on size alone.
+- 27 Dec 2026, version 2 (10 fresh papers, 10–24 Oct window, 5 picked and 5 not):
+  Laszlo's own ratings, run through the 4-and-4 rule, gave exactly the papers he would
+  include (3 of 10). Agreement with Claude's ratings was moderate: weighted kappa 0.60
+  for relevance and 0.56 for newsworthiness; 3 of 10 include decisions differed. Claude
+  was more generous on newsworthiness for small surgical studies (robotic transplant
+  without native nephrectomy, kidney-first retrieval). Kidney Watch had picked 5 of the
+  10, and Laszlo would keep 2 or 3 of them; none of the left-out papers qualified, so
+  this was a thin window. Not yet calibrated: needs another sample, with the scorer's
+  newsworthiness line checked against earlier evidence.
