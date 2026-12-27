@@ -21,7 +21,9 @@ before reading what the issue said about the paper.
 Score every chosen paper, and every paper in the same window that the newsletter's
 scope covers and that PubMed tags as a randomised trial, meta-analysis, systematic
 review, guideline or multicentre study (`[pt]` filters, `datetype: edat`, both dates).
-Drop pool papers that are off scope before scoring them.
+Drop pool papers that are off scope, and any PMID already in this newsletter's
+`seen.json` or in an open issue PR (it ran, or will run, in another issue), before
+scoring them.
 
 - **Mean pick score** and **weak picks** (number of chosen papers scoring 3 or less).
 - **Missed stronger papers**: pool papers left out that score above the issue's weakest

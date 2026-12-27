@@ -56,14 +56,16 @@ Scored by Claude from abstracts, not blind, so treat as provisional until calibr
 | Window (issue) | Model | Mean pick score | Weak picks | Picks with design 4 | Missed stronger papers |
 |---|---|---|---|---|---|
 | 12–26 Sep (26 Sep) | Opus 5 | 6.3 | 2 of 8 | 1 | 7 |
-| 28 Nov–12 Dec (12 Dec) | Opus 5.5 | 7.0 | 0 of 8 | 1 | 1 |
+| 28 Nov–12 Dec (12 Dec) | Opus 5.5 | 7.0 | 0 of 8 | 1 | 0 |
 
 - September weak picks: a 50-patient single-centre BK immunity study (2) and a 38-kidney
   secondary analysis of perfusion biomarkers (3). Left out but stronger: meta-analysis of
   6 paricalcitol RCTs (7), donor-age meta-analysis of 19,210 recipients (8), prospective
   multicentre PreKit-QoL study (7), and four reviews or cohorts scoring 4 to 6.
-- December miss: multicentre drainage study of 2,940 recipients (7) left out while a
-  propensity-matched CMV cohort (5) was chosen.
+- December: no misses. The multicentre drainage study (2,940 recipients, 7) first looked
+  like one, but it had already run in the 5 Dec issue.
+- Checked 27 Dec: none of the September misses appear in any Kidney Watch issue up to
+  and including the open 26 Dec issue PR.
 - Each window had one RCT; the strong-design PubMed filter returned 19 and 9 papers, of
   which 8 and 1 were off scope (liver, cancer, pancreas).
 - Context: journal tier and rubric score disagree. December's picks were mostly from
