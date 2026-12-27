@@ -45,8 +45,11 @@ papers are labelled as such and are rated in step 2 like any other paper.
   Does the effect depend on a feature of the study's setting that differs in the UK
   (local versus national sharing, cold ischaemia times, donor mix, drug availability)?
   If either answer rules it out, relevance is at most 2.
-- **Newsworthiness**: first write one line on what earlier evidence already showed on this
-  question, from a quick PubMed search for earlier RCTs, meta-analyses or guidelines.
+- **Newsworthiness**: rated from a recorded search, not from memory. Run one PubMed search
+  on the paper's question (its intervention or exposure plus outcome, with "kidney
+  transplantation"), limited to RCTs, meta-analyses, systematic reviews and guidelines
+  from the last 10 years. Record the query, the number of hits, and up to two earlier
+  papers that already answer the question (PMIDs). Then rate:
   7 = a new question or a result that overturns what was known; 4 = adds meaningfully to
   an unsettled question; 1 = repeats a settled finding.
 
@@ -68,6 +71,9 @@ guideline or multicentre study. Leave out any PMID already in this newsletter's
 
 ## Rules
 
+- Newsworthiness is the scorer's job and rests on its recorded search; Laszlo checks
+  that search rather than rating novelty from memory. Relevance is where his clinical
+  judgement calibrates the scorer.
 - Score blind: a fresh subagent sees only titles and abstracts, picks and pool mixed in
   one shuffled list, and does not know which were chosen.
 - Judge features that can be checked (design, size, validation, events), never a paper's
