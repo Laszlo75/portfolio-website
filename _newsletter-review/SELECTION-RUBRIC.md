@@ -23,10 +23,11 @@ A paper **fails** if any of these applies:
 - No comparison group or adjusted analysis, for a question that needs one (treatment
   effect, risk factor, practice change). Descriptive registry or incidence studies are
   exempt.
-- A sample too small for its type: an RCT under 50, a registry or database study under
-  1,000, a multicentre cohort under 100. Rare groups (children, retransplants, belatacept,
-  a rare disease) and quality-of-life or qualitative studies are judged against what that
-  field can recruit; say why in one line.
+- A sample too small for its type: an RCT under 50, or a registry or database study
+  under 1,000. Cohorts are not failed on size alone: a small cohort with a comparison
+  group passes, and its size counts in step 2. Rare groups (children, retransplants,
+  belatacept, a rare disease) and quality-of-life or qualitative studies are judged
+  against what that field can recruit; say why in one line.
 - Outside the newsletter's scope.
 
 A paper goes on the **early evidence** route instead of failing when it is a pilot,
@@ -79,3 +80,6 @@ guideline or multicentre study. Leave out any PMID already in this newsletter's
   weighted kappa of 0.89, and 0.69 on solid, middle or weak, once a misread size scale
   was corrected. His include decisions tracked novelty, which version 1 did not score:
   hence version 2.
+- Check of version 2 against those 16 papers: all five that Laszlo would include pass
+  step 1. The 50-patient two-centre apixaban study would have failed a cohort size rule,
+  so cohorts are not failed on size alone.
