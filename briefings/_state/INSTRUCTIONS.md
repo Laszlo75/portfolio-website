@@ -21,9 +21,15 @@ nothing already covered is repeated).
 
 ## Step 2 — Find recent papers
 
-- Search PubMed for kidney transplantation articles published in the last 14 days.
+- Search PubMed for kidney transplantation articles by **entry date** (`datetype: edat`,
+  when the paper was added to PubMed) for the last 14 days, and page through every result.
+  **Always pass both `date_from` and `date_to`**: a `date_from` on its own is silently
+  ignored. Entry date catches online-first papers when they appear; publication date picked
+  some papers up months late, at their print issue (for example a trial online on 9 July
+  appeared in the 5 September issue).
 - For each candidate, retrieve full metadata **and** the abstract (PMID, title, full
-  author list, journal, year, DOI, abstract).
+  author list, journal, year, DOI, abstract), in batches of **at most 20 PMIDs** per
+  metadata call (larger batches silently drop the last few records).
 - Discard any article whose PMID is in the exclusion set.
 
 ## Step 3 — Select the most significant
@@ -32,6 +38,8 @@ nothing already covered is repeated).
   clinically significant for UK kidney transplant practice: prioritise randomised trials,
   large registry or cohort studies, major-journal papers, guideline updates, and
   practice-changing reviews.
+- Eight is a ceiling, not a target. In a quiet window, publish fewer: do not add a small
+  single-centre series, a case report or a narrative review just to reach eight.
 - Only consider articles actually returned by THIS run's PubMed search. Never add papers
   from memory or prior knowledge.
 
@@ -51,6 +59,9 @@ nothing already covered is repeated).
   own words**: transformative prose, with **no verbatim abstract sentences** copied.
 - Ground every statement only in the abstract or full text retrieved this run. Do not
   introduce statistics, conclusions, or claims not present in the retrieved source.
+  That includes study details ("single-centre", event counts, limitations the authors did
+  not list), descriptions of how UK units currently work, and references to other papers or
+  earlier issues: leave them out unless this paper's source says them.
 - **Implication sentences** (the closing UK sentence of each summary) are where errors
   creep in, because the source rarely talks about the UK. Build that sentence only from the
   paper's own conclusions, limitations and data. Do not add a cause, mechanism, comparison
@@ -202,8 +213,9 @@ or remove.
    source, overstates it, names an effect measure wrongly, or could be misread. Quote the
    draft wording, say what the source actually supports, and suggest a corrected wording.
    Check every number, CI and sample size. Do not edit the file. Return a Markdown table
-   with columns: Item, Draft wording, Problem, Source says, Suggested fix. If an item has
-   no problems, give it one row saying 'No issues'."*
+   with columns: Item, Type, Draft wording, Problem, Source says, Suggested fix. Type is
+   one of: number, overstated, causal, effect measure, ambiguous, omission, not in
+   source. If an item has no problems, give it one row saying 'No issues'."*
    Do not give the reviewer your reasoning or the conversation, so its check stays
    independent. Then fix every flagged problem you agree with, using the source. Where you
    disagree with a flag, keep your wording and note why in the PR body.
@@ -229,6 +241,10 @@ or remove.
   short bullet list of the included papers (title — PMID), then a
   section `## Fact-check` with the reviewer's table from Step 7b and, under it, one line
   per flag saying how it was resolved (fixed, removed, or kept and why).
+  End the body with a section `## Run details` (the monthly quality review reads it):
+  the model you ran on (its exact model ID); how many PubMed records the searches
+  returned, how many were left after dedup, and how many you selected; how many full texts
+  you used; and whether the independent reviewer ran.
 - Report the pull request URL.
 
 Never push directly to `main`. Never modify files outside the `briefings/` directory.
