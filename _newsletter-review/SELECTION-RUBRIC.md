@@ -40,6 +40,11 @@ papers are labelled as such and are rated in step 2 like any other paper.
 - **Relevance** to UK kidney (or pancreas, for Pancreas Watch) transplant practice:
   7 = changes what a UK unit does now; 4 = informs a live question in UK practice;
   1 = applies only to another health system or a very narrow group.
+  Before rating, ask two transfer questions and answer each in a few words: could a UK
+  unit actually do this under national rules (retrieval sequence, allocation, consent)?
+  Does the effect depend on a feature of the study's setting that differs in the UK
+  (local versus national sharing, cold ischaemia times, donor mix, drug availability)?
+  If either answer rules it out, relevance is at most 2.
 - **Newsworthiness**: first write one line on what earlier evidence already showed on this
   question, from a quick PubMed search for earlier RCTs, meta-analyses or guidelines.
   7 = a new question or a result that overturns what was known; 4 = adds meaningfully to
