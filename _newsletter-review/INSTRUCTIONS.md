@@ -63,10 +63,11 @@ published issue; record it.
 
 For one issue per newsletter (the latest merged one), follow
 `_newsletter-review/SELECTION-RUBRIC.md`: build the pool of strong-design papers in the
-issue's window, have a fresh subagent score picks and pool together blind, then report
-mean pick score, weak picks, missed stronger papers, whether the window was thin, and the
-design mix. Each missed stronger paper is a recall miss; say why in one line. Until the
-rubric is calibrated, these numbers are reported, not acted on.
+issue's window, have a fresh subagent apply the red-flag filter and the two ratings to
+picks and pool together, blind, and report picks that fail or don't qualify, missed
+papers, early-evidence picks and whether the window was thin. Each missed paper is a
+recall miss; say why in one line. These numbers are reported, not acted on, until the
+rubric's own "Rules" section says otherwise.
 
 ## 5. Record the scorecard
 
