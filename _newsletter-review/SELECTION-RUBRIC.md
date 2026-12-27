@@ -28,6 +28,9 @@ A paper **fails** if any of these applies:
   group passes, and its size counts in step 2. Rare groups (children, retransplants,
   belatacept, a rare disease) and quality-of-life or qualitative studies are judged
   against what that field can recruit; say why in one line.
+- A cross-sectional study asking a question about cause, prognosis or change over time.
+- A non-randomised study whose only outcomes are laboratory values or surrogates
+  (viraemia, a biomarker, a single creatinine) with no clinical outcome.
 - Outside the newsletter's scope.
 
 A paper goes on the **early evidence** route instead of failing when it is a pilot,
