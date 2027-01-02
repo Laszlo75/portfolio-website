@@ -25,7 +25,6 @@ Env:   BUTTONDOWN_API_KEY / BUTTONDOWN_API_KEY_AI / BUTTONDOWN_API_KEY_PANCREAS,
 """
 
 import datetime
-import html
 import json
 import os
 import re
@@ -71,56 +70,91 @@ SERIES = {
 # without this, Quarto's kw-overview/kw-ref/callout classes render unstyled.
 EMAIL_STYLE = """
 <style>
-  .kw-email h1, .kw-email h2, .kw-email h3 {
+  /* Buttondown's own template forces p/li to 16px/24px and 16px margins with
+     !important, so rules that must win here carry !important too. Critical
+     layout lives in inline styles in build_body(); this block only refines. */
+  .kw-email h2, .kw-email h3 {
     font-family: Georgia, 'Times New Roman', serif;
     color: #1a2332;
-    line-height: 1.3;
   }
-  .kw-email h3 { font-size: 1.15rem; margin: 1.9rem 0 0.5rem; }
-  .kw-email h3 a { color: #1a2332; text-decoration: none; }
-  .kw-email p { margin: 0 0 1rem; line-height: 1.65; }
+  .kw-email h3 {
+    font-size: 18px;
+    line-height: 24px !important;
+    margin: 28px 0 6px !important;
+  }
+  .kw-email h3 a { color: #1a2332 !important; text-decoration: none; }
+  .kw-email p { color: #374151; margin: 0 0 14px !important; }
   .kw-email a { color: #1a7a8a; }
-  .kw-email hr { border: none; border-top: 1px solid #e2e5ea; margin: 1.75rem 0; }
+  .kw-email hr {
+    border: none;
+    border-top: 1px solid #e2e5ea;
+    max-width: none;
+    width: 100%;
+    margin: 24px 0 !important;
+  }
   .kw-email .kw-overview {
-    font-family: Georgia, serif;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: #1a2332;
     border-left: 3px solid #1a7a8a;
-    padding: 0.1rem 0 0.1rem 1.1rem;
-    margin: 0 0 1.75rem;
+    padding: 0 0 0 12px;
+    margin: 0 0 20px;
+  }
+  .kw-email .kw-overview p {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px !important;
+    line-height: 26px !important;
+    color: #1a2332;
+    margin: 0 !important;
   }
   .kw-email .kw-overview::before {
     content: "In brief";
     display: block;
-    font-size: 0.72rem;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #1a7a8a;
-    margin-bottom: 0.4rem;
+    margin-bottom: 4px;
   }
   .kw-email .kw-ref {
     display: block;
-    font-size: 0.82rem;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 19px;
     color: #6b7280;
-    margin: 0.15rem 0 0.9rem;
   }
+  .kw-email p:has(> .kw-ref) { margin: 0 0 10px !important; }
   .kw-email .kw-ref a { color: #1a7a8a; }
   .kw-email .callout {
     border-left: 3px solid #1a7a8a;
     background: #f2f8f9;
-    border-radius: 0 6px 6px 0;
-    padding: 0.9rem 1.1rem;
-    margin: 0 0 1.75rem;
+    padding: 8px 12px;
+    margin: 0 0 20px;
   }
-  .kw-email .callout p { margin: 0; font-size: 0.92rem; color: #374151; }
+  .kw-email .callout p {
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    color: #374151;
+  }
   .kw-email .callout-icon-container,
   .kw-email .callout-title-container { display: none; }
+  .kw-email .kw-crosspromo { padding: 10px 12px !important; }
+  .kw-email .kw-crosspromo p:first-child {
+    font-size: 11px !important;
+    line-height: 16px !important;
+  }
+  .kw-email .kw-crosspromo p + p {
+    font-size: 15px !important;
+    line-height: 22px !important;
+  }
+  /* Not #more-issues: strip_more_issues() leaves that section's opening tag
+     unclosed, so hiding it would also hide the footer appended after it. */
   .kw-email .quarto-listing,
-  .kw-email #previous-issues,
-  .kw-email #more-issues { display: none; }
+  .kw-email #previous-issues { display: none; }
+  @media (max-width: 480px) {
+    .kw-email .kw-mast { padding: 12px 14px !important; }
+    .kw-email .kw-mast-name { font-size: 17px !important; }
+    .kw-email .kw-overview p { font-size: 16px !important; line-height: 25px !important; }
+    .kw-email h3 { font-size: 17px; line-height: 23px !important; }
+  }
 </style>
 """
 
@@ -153,11 +187,38 @@ def strip_more_issues(content: str) -> str:
     so cutting from the heading onward removes it for every client.
     """
     return re.sub(
+        r'(?:<section[^>]*\bid=["\']more-issues["\'][^>]*>\s*)?'
         r'<h2[^>]*\bid=["\']more-issues["\'][^>]*>.*',
         "",
         content,
         flags=re.S,
     )
+
+
+def build_body(cfg: dict, subject: str, link: str, content: str) -> str:
+    """Wrap one issue's HTML in the email layout sent to Buttondown.
+
+    Buttondown's template already supplies the outer frame (a padded white box)
+    and shows the subject as the page heading, so this adds no border, no side
+    padding and no repeated title: a compact navy masthead, a one-line link to
+    the web version and the issue. The issue's own callout carries the AI
+    disclaimer, so there is no second note at the foot. Our own furniture uses
+    <div>s rather than <p>s so Buttondown's forced p sizes and margins don't
+    apply to it. `subject` is kept in the signature for callers.
+    """
+    return f"""\
+{EMAIL_STYLE}
+<div class="kw-email" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#374151;margin:0;padding:0;">
+  <div class="kw-mast" style="background:#1a2332;border-radius:6px;padding:16px 20px;text-align:left;">
+    <div class="kw-mast-name" style="font-family:Georgia,serif;color:#ffffff;font-size:19px;font-weight:600;line-height:1.25;">{cfg['masthead']}</div>
+    <div style="color:#b9c6d0;font-size:13px;line-height:1.4;margin-top:3px;">{cfg['strapline']}</div>
+  </div>
+  <div style="font-size:14px;line-height:20px;color:#6b7280;margin:10px 0 18px;">
+    <a href="{link}" style="color:#1a7a8a;font-weight:600;text-decoration:none;">Read on lszabo.me &rarr;</a>
+  </div>
+  {content}
+</div>
+"""
 
 
 def main() -> int:
@@ -210,27 +271,7 @@ def main() -> int:
     content = absolutize_links(content, link)  # internal links must work in email
     content = strip_more_issues(content)  # unstyled listing cruft, not worth emailing
 
-    body = f"""\
-{EMAIL_STYLE}
-<div class="kw-email" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#374151;max-width:640px;margin:0 auto;">
-  <div style="background:#1a2332;border-radius:8px 8px 0 0;padding:26px 32px;text-align:center;">
-    <div style="font-family:Georgia,serif;color:#ffffff;font-size:21px;font-weight:600;">{cfg['masthead']}</div>
-    <div style="color:#b9c6d0;font-size:13px;margin-top:4px;">{cfg['strapline']}</div>
-  </div>
-  <div style="background:#ffffff;border:1px solid #e2e5ea;border-top:none;border-radius:0 0 8px 8px;padding:28px 32px;">
-    <h1 style="font-family:Georgia,serif;color:#1a2332;font-size:1.4rem;margin:0 0 1rem;">{html.escape(subject)}</h1>
-    <p style="margin:0 0 1.5rem;">
-      <a href="{link}" style="color:#1a7a8a;font-weight:600;text-decoration:none;">Read this issue on lszabo.me &rarr;</a>
-      — best for the full, styled version.
-    </p>
-    {content}
-    <hr style="border:none;border-top:1px solid #e2e5ea;margin:1.75rem 0 1rem;">
-    <p style="font-size:0.8rem;color:#9ca3af;margin:0;">
-      {cfg['name']} summaries are AI-generated from PubMed and reviewed before publishing — always verify against the primary source.
-    </p>
-  </div>
-</div>
-"""
+    body = build_body(cfg, subject, link, content)
 
     if draft:
         payload = {"subject": subject, "body": body, "status": "draft"}
