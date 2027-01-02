@@ -201,7 +201,8 @@ def build_body(cfg: dict, subject: str, link: str, content: str) -> str:
     Buttondown's template already supplies the outer frame (a padded white box)
     and shows the subject as the page heading, so this adds no border, no side
     padding and no repeated title: a compact navy masthead, a one-line link to
-    the web version, the issue, and the footer note. Our own furniture uses
+    the web version and the issue. The issue's own callout carries the AI
+    disclaimer, so there is no second note at the foot. Our own furniture uses
     <div>s rather than <p>s so Buttondown's forced p sizes and margins don't
     apply to it. `subject` is kept in the signature for callers.
     """
@@ -216,9 +217,6 @@ def build_body(cfg: dict, subject: str, link: str, content: str) -> str:
     <a href="{link}" style="color:#1a7a8a;font-weight:600;text-decoration:none;">Read on lszabo.me &rarr;</a>
   </div>
   {content}
-  <div style="border-top:1px solid #e2e5ea;margin:24px 0 0;padding-top:12px;font-size:13px;line-height:19px;color:#9ca3af;">
-    {cfg['name']} summaries are AI-generated from PubMed and reviewed before publishing — always verify against the primary source.
-  </div>
 </div>
 """
 
